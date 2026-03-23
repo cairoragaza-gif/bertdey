@@ -1,0 +1,125 @@
+body {
+    margin: 0;
+    background: #d6c7a8;
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+}
+
+/* FILM GRAIN */
+.grain {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.2;
+}
+
+/* BOOK */
+.book {
+    width: 900px;
+    margin: 100px auto;
+    display: flex;
+    perspective: 2000px;
+}
+
+/* PAGES */
+.page {
+    width: 50%;
+    background: #c9b79c;
+    padding: 20px;
+    transform-origin: left;
+    transition: transform 1.5s ease;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+}
+
+
+
+/* FLOWER */
+.flower {
+    width: 120px;
+    position: absolute;
+    left: -30px;
+}
+
+/* POLAROID */
+.polaroid {
+    background: white;
+    padding: 10px;
+    width: 180px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    margin-top: 40px;
+}
+
+.polaroid img { width: 100%; }
+.rotate { transform: rotate(5deg); }
+
+/* TAPE */
+.tape::before, .tape2::before {
+    content:"";
+    position:absolute;
+    width:60px;
+    height:20px;
+    background:rgba(255,255,255,0.6);
+    top:-10px;
+}
+
+/* LABEL */
+.label {
+    background:black;
+    color:white;
+    padding:5px;
+    font-size:12px;
+}
+
+/* LETTER */
+.paper {
+    background:#f5e6cc;
+    padding:20px;
+    font-family:'Dancing Script', cursive;
+    font-size:22px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* STICKER */
+.sticker {
+    margin-top:20px;
+    background:pink;
+    padding:10px;
+    border-radius:10px;
+}
+
+/* CAKE */
+.cake {
+    font-size:60px;
+    cursor:pointer;
+    position:relative;
+}
+
+#candles {
+    position:absolute;
+    top:-10px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* HEARTS */
+.heart {
+    position:fixed;
+    bottom:0;
+    animation:floatUp 5s linear;
+}
+
+@keyframes floatUp {
+    from {transform:translateY(0);}
+    to {transform:translateY(-100vh);}
+}
+
+/* PASSWORD + OPEN */
+.password-screen, .opening {
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}

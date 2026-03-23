@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💙</title>
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Playfair+Display&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="grain"></div>
+
+<audio id="music" loop>
+    <source src="godspeed.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PASSWORD -->
+<div class="password-screen" id="passwordScreen">
+    <h2>Enter Password 🔒</h2>
+    <input type="password" id="passwordInput">
+    <button onclick="checkPassword()">Unlock 💙</button>
+</div>
+
+<!-- OPEN -->
+<div class="opening" id="openingScreen">
+    <h1 onclick="openBook()">Open your letter 💌</h1>
+</div>
+
+<!-- BOOK -->
+<div class="book" id="book">
+
+    <!-- LEFT PAGE -->
+    <div class="page left">
+       
+
+        <div class="polaroid tape">
+            <img src="pic1.jpg">
+        </div>
+
+        <div class="polaroid rotate tape2">
+            <img src="pic2.jpg">
+        </div>
+
+        
+    </div>
+
+    <!-- RIGHT PAGE -->
+    <div class="page right">
+        <div class="stamp">📮</div>
+
+        <div class="paper">
+            <p id="typedText"></p>
+        </div>
+
+      
+
+        <div class="cake-container">
+            <h3>Make a wish, Heart! 🎂</h3>
+            <div class="cake" onclick="blowCandles()">
+                🎂
+                <div id="candles">🕯️🕯️🕯️</div>
+            </div>
+            <p id="wishText"></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// PASSWORD
+const correctPassword = "03232003";
+
+function checkPassword() {
+    if(passwordInput.value === correctPassword){
+        passwordScreen.style.display="none";
+        openingScreen.style.display="flex";
+    } else alert("Wrong password 😢");
+}
+
+// OPEN BOOK (PAGE FLIP)
+function openBook(){
+    openingScreen.style.display="none";
+    book.classList.add("open");
+    music.play();
+    startTyping();
+}
+
+// TYPEWRITER
+const message = `Happy Birthday, Heartheart 🤍 
+
+
+First of all, happy happy birthday! I just want to say thank you—like really thank you—for following me back on everything, even on TikTok. It might seem like a small thing, but it honestly meant so much to me.
+
+You have such a kind soul, you know? And because of that… you cant really blame me for falling for you. It just happened naturally. I just hope youre doing well, always. You deserve peace, happiness, and all the good things in life.
+
+I cant wait for the day I finally get to call you “Architect.” And who knows… maybe soon, something in the medical field too. I believe in you that much.
+
+I know you dont accept anything that costs money, so I hope this simple website I made for you is enough to make you smile. Thats all I really wanted.
+
+Also… Im really sorry Im late. I thought your birthday was March 24, but it was actually the 23rd. Thats my fault for not making sure, and Im really sorry.
+
+I hope you had a great birthday, because you truly deserve it, Heart.
+
+I like you so much. For now, let me just admire you from here 🤍`;
+
+let i=0;
+function startTyping(){
+    if(i<message.length){
+        typedText.innerHTML+=message[i];
+        i++;
+        setTimeout(startTyping,40);
+    }
+}
+
+// CAKE
+function blowCandles(){
+    candles.innerHTML="💨";
+    wishText.innerHTML="Did you make a wish? Sana kasama ako sa wish hihi (char) 💫";
+}
+
+// CURSOR LIGHT
+document.addEventListener("mousemove", e=>{
+    document.body.style.background =
+    `radial-gradient(circle at ${e.clientX}px ${e.clientY}px, rgba(255,255,255,0.2), #d6c7a8 40%)`;
+});
+
+// HEARTS
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+},500);
+
+</script>
+
+</body>
+</html>
